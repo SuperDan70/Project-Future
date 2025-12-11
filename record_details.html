@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Record Interview Details – Project Future</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .page-title {
+        margin-top: 20px;
+        color: crimson;
+        border-bottom: 2px solid crimson;
+        padding-bottom: 10px;
+      }
+      section {
+        background-color: #fff;
+        padding: 25px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      }
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+      select,
+      textarea,
+      input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+      }
+      .alert-success {
+        background: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        padding: 15px;
+        display: none;
+        margin-top: 20px;
+      }
+      .alert-success.show {
+        display: block;
+      }
+      .btn-primary {
+        background: crimson;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+      .project-info-box {
+        background: white;
+        padding: 15px;
+        border-left: 4px solid crimson;
+        margin-top: 10px;
+        display: none;
+      }
+      footer {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>Project Future</header>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="management.html">Management Committee</a>
+      <a href="technical.html">Technical Committee</a>
+      <a href="clients.html">Clients</a>
+    </nav>
+
+    <div class="container">
+      <h2 class="page-title">Record Interview Details</h2>
+
+      <div class="alert-success" id="successBox">
+        <h3>✓ Interview Details Successfully Recorded!</h3>
+        <p>
+          The information has been saved and the team can now proceed with next
+          steps.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Step 1: Select the Project</h3>
+        <label for="projectSelect"
+          >Choose the project you are recording details for:</label
+        >
+        <select id="projectSelect">
+          <option value="">-- Select a Project --</option>
+          <option value="PF-2024-001">
+            PF-2024-001 - Online Donation Platform (ABC Nonprofit)
+          </option>
+          <option value="PF-2024-002">
+            PF-2024-002 - Inventory Management System (Local Retailer)
+          </option>
+          <option value="PF-2024-003">
+            PF-2024-003 - Student Portal Redesign (Community College)
+          </option>
+          <option value="PF-2024-004">
+            PF-2024-004 - E-commerce Website (Small Business)
+          </option>
+          <option value="PF-2024-005">
+            PF-2024-005 - Data Analytics Dashboard (Healthcare Startup)
+          </option>
+        </select>
+
+        <div class="project-info-box" id="projectInfoBox">
+          <strong>Selected Project:</strong> <span id="projName"></span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Step 2: Record Interview Notes</h3>
+        <label for="notes">Interview Notes / Summary:</label>
+        <textarea
+          id="notes"
+          rows="6"
+          placeholder="Enter interview details..."
+        ></textarea>
+
+        <label for="fileUpload">Upload Related Document (optional):</label>
+        <input type="file" id="fileUpload" />
+      </div>
+
+      <button class="btn-primary" id="submitBtn">
+        Submit Interview Details
+      </button>
+    </div>
+
+    <footer>
+      Kelley School of Business | 1275 E 10th St, Bloomington, IN 47405
+    </footer>
+
+    <script>
+      const projectSelect = document.getElementById("projectSelect");
+      const projectInfoBox = document.getElementById("projectInfoBox");
+      const projName = document.getElementById("projName");
+      const submitBtn = document.getElementById("submitBtn");
+      const successBox = document.getElementById("successBox");
+
+      projectSelect.addEventListener("change", () => {
+        if (projectSelect.value) {
+          projName.textContent =
+            projectSelect.options[projectSelect.selectedIndex].text;
+          projectInfoBox.style.display = "block";
+        } else {
+          projectInfoBox.style.display = "none";
+        }
+      });
+
+      submitBtn.addEventListener("click", () => {
+        if (!projectSelect.value) {
+          alert("Please select a project first.");
+          return;
+        }
+        successBox.classList.add("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        projectSelect.value = "";
+        document.getElementById("notes").value = "";
+        document.getElementById("fileUpload").value = "";
+        projectInfoBox.style.display = "none";
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Review - Project Future</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+      body {
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+      header {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 2rem;
+        font-weight: bold;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+      nav {
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 15px 0;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      nav a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s, border-bottom 0.3s;
+        padding-bottom: 2px;
+      }
+
+      nav a:hover {
+        color: #c1121f;
+        border-bottom: 2px solid #c1121f;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .page-title {
+        margin-top: 20px;
+        color: crimson;
+        border-bottom: 2px solid crimson;
+        padding-bottom: 10px;
+        font-size: 28px;
+      }
+      .project-item {
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .project-item button {
+        background-color: crimson;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .project-item button:hover {
+        background-color: #b00020;
+      }
+      .details {
+        display: none;
+        margin-top: 20px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fafafa;
+      }
+      .details h3 {
+        margin-top: 0;
+      }
+      .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-right: 10px;
+      }
+      .accept-btn {
+        background-color: #28a745;
+        color: white;
+      }
+      .accept-btn:hover {
+        background-color: #1e7e34;
+      }
+      .reject-btn {
+        background-color: #dc3545;
+        color: white;
+      }
+      .reject-btn:hover {
+        background-color: #b02a37;
+      }
+      .download-btn {
+        background-color: #007bff;
+        color: white;
+      }
+      .download-btn:hover {
+        background-color: #0056b3;
+      }
+      .decision-message {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 6px;
+        display: none;
+      }
+      footer {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>Project Future</header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="management.html">Management Committee</a>
+      <a href="technical.html">Technical Committee</a>
+      <a href="clients.html">Clients</a>
+    </nav>
+
+    <div class="container">
+      <h2 class="page-title">Submitted Projects</h2>
+      <p>
+        Select a project to review its details and decide whether to accept or
+        reject it.
+      </p>
+
+      <div id="projectList"></div>
+
+      <div class="details" id="projectDetails">
+        <h3>Project Details</h3>
+        <p><strong>Project ID:</strong> <span id="detailId"></span></p>
+        <p><strong>Project Name:</strong> <span id="detailName"></span></p>
+        <p>
+          <strong>Client / Organization:</strong>
+          <span id="detailClient"></span>
+        </p>
+        <p><strong>Description:</strong></p>
+        <p
+          id="detailDescription"
+          style="
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+          "
+        ></p>
+
+        <div style="margin-top: 20px">
+          <button class="btn accept-btn" id="acceptBtn">Accept</button>
+          <button class="btn reject-btn" id="rejectBtn">Reject</button>
+          <button class="btn download-btn" id="downloadBtn">
+            Download Proposal
+          </button>
+        </div>
+
+        <div class="decision-message" id="decisionMessage"></div>
+      </div>
+    </div>
+
+    <footer>
+      Kelley School of Business | 1275 E 10th St, Bloomington, IN 47405
+    </footer>
+
+    <script>
+      const projects = [
+        {
+          id: "PF-2024-001",
+          name: "Online Donation Platform",
+          client: "ABC Nonprofit",
+          description:
+            "Develop a platform for online donations to streamline contributions.",
+        },
+        {
+          id: "PF-2024-002",
+          name: "Inventory Management System",
+          client: "Local Retailer",
+          description: "Create a system to track inventory, orders, and sales.",
+        },
+        {
+          id: "PF-2024-003",
+          name: "Student Portal Redesign",
+          client: "Community College",
+          description:
+            "Redesign the student portal for better usability and accessibility.",
+        },
+        {
+          id: "PF-2024-004",
+          name: "E-commerce Website",
+          client: "Small Business",
+          description:
+            "Build an e-commerce website to showcase and sell products online.",
+        },
+        {
+          id: "PF-2024-005",
+          name: "Data Analytics Dashboard",
+          client: "Healthcare Startup",
+          description:
+            "Develop a dashboard to visualize key healthcare metrics and analytics.",
+        },
+      ];
+
+      const projectList = document.getElementById("projectList");
+      const detailsBox = document.getElementById("projectDetails");
+
+      projects.forEach((proj, index) => {
+        const div = document.createElement("div");
+        div.className = "project-item";
+        div.innerHTML = `
+        <span><strong>${proj.id}</strong> - ${proj.name}</span>
+        <button onclick="showDetails(${index})">View</button>
+      `;
+        projectList.appendChild(div);
+      });
+
+      function showDetails(index) {
+        const proj = projects[index];
+        document.getElementById("detailId").innerText = proj.id;
+        document.getElementById("detailName").innerText = proj.name;
+        document.getElementById("detailClient").innerText = proj.client;
+        document.getElementById("detailDescription").innerText =
+          proj.description;
+
+        detailsBox.style.display = "block";
+        const messageBox = document.getElementById("decisionMessage");
+        messageBox.style.display = "none";
+
+        document.getElementById("acceptBtn").onclick = () => {
+          messageBox.style.display = "block";
+          messageBox.style.background = "#d4edda";
+          messageBox.style.color = "#155724";
+          messageBox.innerHTML = `✓ Project <strong>${proj.name}</strong> has been ACCEPTED.`;
+        };
+
+        document.getElementById("rejectBtn").onclick = () => {
+          messageBox.style.display = "block";
+          messageBox.style.background = "#f8d7da";
+          messageBox.style.color = "#721c24";
+          messageBox.innerHTML = `✗ Project <strong>${proj.name}</strong> has been REJECTED.`;
+        };
+
+        document.getElementById("downloadBtn").onclick = () => {
+          alert(`Downloading proposal for project: ${proj.name}`);
+          // Replace alert with actual link to PDF if available
+        };
+      }
+    </script>
+  </body>
+</html>

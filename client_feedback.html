@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Submit Client Feedback - Project Future</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      header {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 2rem;
+        font-weight: bold;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 15px 0;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      nav a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s, border-bottom 0.3s;
+        padding-bottom: 2px;
+      }
+
+      nav a:hover {
+        color: #c1121f;
+        border-bottom: 2px solid #c1121f;
+      }
+      footer {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .page-title {
+        margin-top: 20px;
+        color: crimson;
+        border-bottom: 2px solid crimson;
+        padding-bottom: 10px;
+        font-size: 28px;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        font-size: 1rem;
+        box-sizing: border-box;
+      }
+
+      .btn-primary {
+        background-color: crimson;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        display: inline-block;
+        border-radius: 5px;
+      }
+
+      .btn-primary:hover {
+        background-color: white;
+        color: crimson;
+        border: 2px solid crimson;
+        font-weight: bold;
+      }
+
+      /* Ratings */
+      .stars {
+        display: flex;
+        gap: 8px;
+        font-size: 26px;
+        margin-top: 5px;
+      }
+
+      .star {
+        cursor: pointer;
+        color: #ddd;
+      }
+
+      .star.active {
+        color: #ffc107;
+      }
+
+      .confirmation {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        padding: 15px;
+        margin: 20px 0;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>Project Future</header>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="management.html">Management Committee</a>
+      <a href="technical.html">Technical Committee</a>
+      <a href="clients.html">Clients</a>
+    </nav>
+
+    <div class="container" id="feedbackForm">
+      <h2 class="page-title">Submit Client Feedback</h2>
+      <p>Please provide your feedback about the student team's performance.</p>
+
+      <form id="clientFeedbackForm">
+        <!-- Client Name -->
+        <label for="clientName">Client Name *</label>
+        <input
+          type="text"
+          id="clientName"
+          placeholder="Enter your name"
+          required
+        />
+
+        <!-- Project Name -->
+        <label for="projectName">Project Name *</label>
+        <input
+          type="text"
+          id="projectName"
+          placeholder="Enter your project name"
+          required
+        />
+
+        <!-- Team Members -->
+        <label for="teamMembers">Student Team *</label>
+        <select id="teamMembers" required>
+          <option value="">-- Select Team --</option>
+          <option value="Team A">Team A</option>
+          <option value="Team B">Team B</option>
+          <option value="Team C">Team C</option>
+          <option value="Team D">Team D</option>
+          <option value="Team E">Team E</option>
+        </select>
+
+        <!-- Rating Sections -->
+        <h3 style="margin-top: 30px; margin-bottom: 10px">
+          Rate the Team Performance
+        </h3>
+
+        <!-- Communication -->
+        <label>Communication *</label>
+        <div class="stars" data-category="communication">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+        <input type="hidden" id="communication" required />
+
+        <!-- Quality -->
+        <label>Quality of Work *</label>
+        <div class="stars" data-category="quality">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+        <input type="hidden" id="quality" required />
+
+        <!-- Timeliness -->
+        <label>Timeliness *</label>
+        <div class="stars" data-category="timeliness">
+          <span class="star" data-value="1">★</span>
+          <span class="star" data-value="2">★</span>
+          <span class="star" data-value="3">★</span>
+          <span class="star" data-value="4">★</span>
+          <span class="star" data-value="5">★</span>
+        </div>
+        <input type="hidden" id="timeliness" required />
+
+        <!-- Comments -->
+        <label for="comments">Additional Comments</label>
+        <textarea
+          id="comments"
+          rows="5"
+          placeholder="Share any additional feedback..."
+        ></textarea>
+
+        <!-- Button -->
+        <button type="submit" class="btn-primary">Submit Feedback</button>
+      </form>
+    </div>
+
+    <!-- Confirmation Message -->
+    <div class="container confirmation" id="confirmationMessage">
+      <h2>✓ Feedback Submitted Successfully!</h2>
+      <p>
+        Thank you for your feedback. The team will be notified that feedback has
+        been given.
+      </p>
+
+      <p style="margin-top: 15px">
+        <a href="clients.html" style="color: #155724; font-weight: bold">
+          Return to Clients Page
+        </a>
+      </p>
+    </div>
+
+    <footer>
+      Kelley School of Business | 1275 E 10th St, Bloomington, IN 47405
+    </footer>
+
+    <script>
+      // Star rating functionality
+      const starContainers = document.querySelectorAll(".stars");
+
+      starContainers.forEach((container) => {
+        const stars = container.querySelectorAll(".star");
+        const category = container.dataset.category;
+
+        stars.forEach((star) => {
+          star.addEventListener("click", function () {
+            const value = this.dataset.value;
+            document.getElementById(category).value = value;
+
+            stars.forEach((s) => {
+              s.classList.toggle("active", s.dataset.value <= value);
+            });
+          });
+
+          star.addEventListener("mouseenter", function () {
+            const value = this.dataset.value;
+            stars.forEach((s) => {
+              if (s.dataset.value <= value) s.style.color = "#ffc107";
+            });
+          });
+        });
+
+        container.addEventListener("mouseleave", function () {
+          const currentValue = document.getElementById(category).value;
+          stars.forEach((s) => {
+            if (!currentValue || s.dataset.value > currentValue) {
+              s.style.color = s.classList.contains("active")
+                ? "#ffc107"
+                : "#ddd";
+            }
+          });
+        });
+      });
+
+      // Form submission
+      document
+        .getElementById("clientFeedbackForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (
+            !document.getElementById("communication").value ||
+            !document.getElementById("quality").value ||
+            !document.getElementById("timeliness").value
+          ) {
+            alert("Please rate all categories.");
+            return;
+          }
+
+          document.getElementById("feedbackForm").style.display = "none";
+          document.getElementById("confirmationMessage").style.display =
+            "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+  </body>
+</html>

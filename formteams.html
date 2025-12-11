@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Teams – Project Future</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+      header {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 2rem;
+        font-weight: bold;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 15px 0;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      nav a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s, border-bottom 0.3s;
+        padding-bottom: 2px;
+      }
+
+      nav a:hover {
+        color: #c1121f;
+        border-bottom: 2px solid #c1121f;
+      }
+
+      footer {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .page-title {
+        margin-top: 20px;
+        color: crimson;
+        border-bottom: 2px solid crimson;
+        padding-bottom: 10px;
+      }
+
+      .alert {
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 4px;
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        display: none;
+      }
+
+      .alert-success.show {
+        display: block;
+      }
+
+      .alert-info {
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+        color: #0c5460;
+      }
+
+      .section {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border: 1px solid #ddd;
+        margin: 20px 0;
+      }
+
+      .section h3 {
+        color: crimson;
+        margin-top: 0;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+
+      select {
+        width: 100%;
+        padding: 8px;
+        font-size: 1rem;
+        margin-top: 5px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+      }
+
+      .participants-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .participant-card {
+        background-color: white;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .participant-card:hover {
+        border-color: crimson;
+        box-shadow: 0 2px 8px rgba(220, 20, 60, 0.2);
+      }
+
+      .participant-card.selected {
+        border-color: crimson;
+        background-color: #fff0f0;
+      }
+
+      .participant-card.assigned {
+        background-color: #f0f0f0;
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .participant-card input[type="checkbox"] {
+        margin-right: 10px;
+      }
+
+      .participant-name {
+        font-weight: bold;
+        color: #333;
+      }
+
+      .participant-details {
+        font-size: 0.9rem;
+        color: #666;
+        margin-top: 5px;
+      }
+
+      .team-leader-section {
+        background-color: #fff9e6;
+        padding: 15px;
+        border: 1px solid #ffd700;
+        margin: 20px 0;
+        display: none;
+      }
+
+      .team-leader-section.show {
+        display: block;
+      }
+
+      .team-leader-option {
+        padding: 10px;
+        margin: 5px 0;
+        background-color: white;
+        border: 1px solid #ddd;
+      }
+
+      .team-leader-option input[type="radio"] {
+        margin-right: 10px;
+      }
+
+      .team-summary {
+        background-color: #e8f4f8;
+        padding: 15px;
+        border: 1px solid #bee5eb;
+        margin: 20px 0;
+      }
+
+      .team-count {
+        font-weight: bold;
+        color: crimson;
+        font-size: 1.1rem;
+      }
+      .btn-primary {
+        background-color: crimson;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        display: inline-block;
+        border-radius: 5px;
+      }
+
+      .btn-primary:hover {
+        background-color: white;
+        color: crimson;
+        border: 2px solid crimson;
+        font-weight: bold;
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        background-color: #ddd;
+        border: 1px solid #bbb;
+        padding: 10px 18px;
+        cursor: pointer;
+        font-size: 1rem;
+        border-radius: 5px;
+      }
+
+      .success-details {
+        margin-top: 15px;
+        padding: 10px;
+        background-color: white;
+        border-left: 4px solid #28a745;
+      }
+      .notification-info {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #f8f9fa;
+        border-left: 4px solid #0c5460;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>Project Future</header>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="management.html">Management Committee</a>
+      <a href="technical.html">Technical Committee</a>
+      <a href="clients.html">Clients</a>
+    </nav>
+
+    <div class="container">
+      <h2 style="margin-top: 20px" class="page-title">Form Teams</h2>
+
+      <div id="successMessage" class="alert alert-success">
+        <h3 style="margin-top: 0">✓ Team Successfully Created!</h3>
+        <div class="success-details" id="teamDetails"></div>
+        <div class="notification-info">
+          <strong>📧 Automatic Notifications Sent:</strong>
+          <ul>
+            <li>
+              Team members received team assignment with project details and
+              next steps
+            </li>
+            <li>
+              Client received team roster with contact information and Team
+              Leader details
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Management Committee:</strong> Select a project and assign
+        accepted students to form a team. Designate one member as the Team
+        Leader.
+      </div>
+
+      <div class="section">
+        <h3>Step 1: Select Project</h3>
+        <label for="projectSelect">Choose a project that needs a team:</label>
+        <select id="projectSelect">
+          <option value="">-- Select a Project --</option>
+          <option value="PF-2024-001">
+            PF-2024-001 - Online Donation Platform (ABC Nonprofit)
+          </option>
+          <option value="PF-2024-002">
+            PF-2024-002 - Inventory Management System (Local Retailer)
+          </option>
+          <option value="PF-2024-003">
+            PF-2024-003 - Student Portal Redesign (Community College)
+          </option>
+          <option value="PF-2024-004">
+            PF-2024-004 - E-commerce Website (Small Business)
+          </option>
+          <option value="PF-2024-005">
+            PF-2024-005 - Data Analytics Dashboard (Healthcare Startup)
+          </option>
+        </select>
+        <div
+          id="projectInfo"
+          style="
+            margin-top: 15px;
+            display: none;
+            padding: 10px;
+            background-color: white;
+            border-left: 4px solid crimson;
+          "
+        >
+          <strong>Selected Project:</strong>
+          <span id="selectedProjectName"></span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Step 2: Select Team Members</h3>
+        <p>
+          Select 4-5 accepted students to form the team. Click on cards to
+          select/deselect.
+        </p>
+        <div class="team-summary">
+          <span class="team-count"
+            >Selected: <span id="selectedCount">0</span> members</span
+          >
+          <span style="margin-left: 20px; color: #666"
+            >Recommended: 4-5 members</span
+          >
+        </div>
+
+        <div class="participants-grid" id="participantsGrid">
+          <div
+            class="participant-card"
+            data-id="P001"
+            data-name="Sarah Johnson"
+          >
+            <input type="checkbox" class="participant-checkbox" id="p001" />
+            <label
+              for="p001"
+              style="display: inline; margin: 0; cursor: pointer"
+            >
+              <div class="participant-name">Sarah Johnson</div>
+              <div class="participant-details">
+                MSIS Student (Alum)<br />Skills: Web Development, UI/UX
+              </div>
+            </label>
+          </div>
+
+          <div class="participant-card" data-id="P002" data-name="Michael Chen">
+            <input type="checkbox" class="participant-checkbox" id="p002" />
+            <label
+              for="p002"
+              style="display: inline; margin: 0; cursor: pointer"
+            >
+              <div class="participant-name">Michael Chen</div>
+              <div class="participant-details">
+                Current MSIS<br />Skills: Database Design, Python
+              </div>
+            </label>
+          </div>
+
+          <div
+            class="participant-card"
+            data-id="P003"
+            data-name="Emily Rodriguez"
+          >
+            <input type="checkbox" class="participant-checkbox" id="p003" />
+            <label
+              for="p003"
+              style="display: inline; margin: 0; cursor: pointer"
+            >
+              <div class="participant-name">Emily Rodriguez</div>
+              <div class="participant-details">
+                MSIS Student (Alum)<br />Skills: Project Management, Analytics
+              </div>
+            </label>
+          </div>
+
+          <div
+            class="participant-card"
+            data-id="P004"
+            data-name="David Thompson"
+          >
+            <input type="checkbox" class="participant-checkbox" id="p004" />
+            <label
+              for="p004"
+              style="display: inline; margin: 0; cursor: pointer"
+            >
+              <div class="participant-name">David Thompson</div>
+              <div class="participant-details">
+                Incoming Student<br />Skills: Java, Mobile Development
+              </div>
+            </label>
+          </div>
+
+          <div class="participant-card" data-id="P005" data-name="Jessica Lee">
+            <input type="checkbox" class="participant-checkbox" id="p005" />
+            <label
+              for="p005"
+              style="display: inline; margin: 0; cursor: pointer"
+            >
+              <div class="participant-name">Jessica Lee</div>
+              <div class="participant-details">
+                Current MSIS<br />Skills: Cloud Computing, DevOps
+              </div>
+            </label>
+          </div>
+
+          <div
+            class="participant-card assigned"
+            data-id="P006"
+            data-name="Robert Martinez"
+          >
+            <input
+              type="checkbox"
+              class="participant-checkbox"
+              id="p006"
+              disabled
+            />
+            <label
+              for="p006"
+              style="display: inline; margin: 0; cursor: not-allowed"
+            >
+              <div class="participant-name">Robert Martinez</div>
+              <div class="participant-details">
+                Current MSIS<br />Skills: Cybersecurity<br /><strong
+                  style="color: #d9534f"
+                  >Already Assigned to Team</strong
+                >
+              </div>
+            </label>
+          </div>
+
+          <div
+            class="participant-card"
+            data-id="P007"
+            data-name="Amanda Wilson"
+          >
+            <input type="checkbox" class="participant-checkbox" id="p007" />
+            <label
+              for="p007"
+              style="display: inline; margin: 0; cursor: pointer"
+            >
+              <div class="participant-name">Amanda Wilson</div>
+              <div class="participant-details">
+                MSIS Student (Alum)<br />Skills: Business Analysis, SQL
+              </div>
+            </label>
+          </div>
+
+          <div class="participant-card" data-id="P008" data-name="James Brown">
+            <input type="checkbox" class="participant-checkbox" id="p008" />
+            <label
+              for="p008"
+              style="display: inline; margin: 0; cursor: pointer"
+            >
+              <div class="participant-name">James Brown</div>
+              <div class="participant-details">
+                Current MSIS<br />Skills: Machine Learning, R
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-leader-section" id="teamLeaderSection">
+        <h3 style="color: #856404; margin-top: 0">
+          Step 3: Designate Team Leader
+        </h3>
+        <p>
+          Select one team member to serve as the Team Leader (typically an alum
+          or current MSIS student).
+        </p>
+        <div id="teamLeaderOptions"></div>
+      </div>
+
+      <div style="margin-top: 30px">
+        <button type="button" class="btn-primary" id="createTeamBtn" disabled>
+          Create Team
+        </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="window.location.href='management.html'"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      Kelley School of Business | 1275 E 10th St, Bloomington, IN 47405
+    </footer>
+
+    <script>
+      const projectSelect = document.getElementById("projectSelect");
+      const projectInfo = document.getElementById("projectInfo");
+      const selectedProjectName = document.getElementById(
+        "selectedProjectName"
+      );
+      const participantCards = document.querySelectorAll(
+        ".participant-card:not(.assigned)"
+      );
+      const checkboxes = document.querySelectorAll(
+        ".participant-checkbox:not([disabled])"
+      );
+      const selectedCount = document.getElementById("selectedCount");
+      const teamLeaderSection = document.getElementById("teamLeaderSection");
+      const teamLeaderOptions = document.getElementById("teamLeaderOptions");
+      const createTeamBtn = document.getElementById("createTeamBtn");
+      const successMessage = document.getElementById("successMessage");
+      const teamDetails = document.getElementById("teamDetails");
+
+      let selectedProject = "";
+      let selectedMembers = [];
+      let teamLeader = "";
+
+      projectSelect.addEventListener("change", function () {
+        if (this.value) {
+          selectedProject = this.value;
+          selectedProjectName.textContent =
+            this.options[this.selectedIndex].text;
+          projectInfo.style.display = "block";
+        } else {
+          selectedProject = "";
+          projectInfo.style.display = "none";
+        }
+        updateCreateButton();
+      });
+
+      participantCards.forEach((card) => {
+        card.addEventListener("click", function (e) {
+          if (e.target.type !== "checkbox" && e.target.tagName !== "LABEL") {
+            const checkbox = this.querySelector(".participant-checkbox");
+            checkbox.checked = !checkbox.checked;
+            checkbox.dispatchEvent(new Event("change"));
+          }
+        });
+      });
+
+      checkboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", function () {
+          const card = this.closest(".participant-card");
+          const participantId = card.dataset.id;
+          const participantName = card.dataset.name;
+
+          if (this.checked) {
+            card.classList.add("selected");
+            selectedMembers.push({ id: participantId, name: participantName });
+          } else {
+            card.classList.remove("selected");
+            selectedMembers = selectedMembers.filter(
+              (m) => m.id !== participantId
+            );
+          }
+
+          selectedCount.textContent = selectedMembers.length;
+          updateTeamLeaderOptions();
+          updateCreateButton();
+        });
+      });
+
+      function updateTeamLeaderOptions() {
+        if (selectedMembers.length > 0) {
+          teamLeaderSection.classList.add("show");
+          teamLeaderOptions.innerHTML = "";
+
+          selectedMembers.forEach((member, index) => {
+            const optionDiv = document.createElement("div");
+            optionDiv.className = "team-leader-option";
+            optionDiv.innerHTML = `
+              <input type="radio" name="teamLeader" id="leader${index}" value="${member.id}" />
+              <label for="leader${index}" style="display: inline; margin: 0; cursor: pointer;">${member.name}</label>
+            `;
+            teamLeaderOptions.appendChild(optionDiv);
+          });
+
+          const leaderRadios = document.querySelectorAll(
+            'input[name="teamLeader"]'
+          );
+          leaderRadios.forEach((radio) => {
+            radio.addEventListener("change", function () {
+              teamLeader = this.value;
+              updateCreateButton();
+            });
+          });
+        } else {
+          teamLeaderSection.classList.remove("show");
+          teamLeader = "";
+        }
+      }
+
+      function updateCreateButton() {
+        if (selectedProject && selectedMembers.length >= 1 && teamLeader) {
+          createTeamBtn.disabled = false;
+        } else {
+          createTeamBtn.disabled = true;
+        }
+      }
+
+      createTeamBtn.addEventListener("click", function () {
+        const teamLeaderName = selectedMembers.find(
+          (m) => m.id === teamLeader
+        ).name;
+        const memberNames = selectedMembers.map((m) => m.name).join(", ");
+        const projectName =
+          projectSelect.options[projectSelect.selectedIndex].text;
+
+        teamDetails.innerHTML = `
+          <p><strong>Project:</strong> ${projectName}</p>
+          <p><strong>Team Size:</strong> ${selectedMembers.length} members</p>
+          <p><strong>Team Leader:</strong> ${teamLeaderName}</p>
+          <p><strong>Team Members:</strong> ${memberNames}</p>
+          <div style="margin-top: 20px; padding: 15px; background-color: #e8f4f8; border: 1px solid #bee5eb;">
+            <p style="margin: 0 0 10px 0;"><strong>📧 Next Step:</strong> Send team formation notifications</p>
+            <a href="send_team_notifications.html" style="background-color: crimson; color: white; padding: 10px 20px; text-decoration: none; display: inline-block; margin-top: 10px;">
+              Send Team Notifications
+            </a>
+          </div>
+        `;
+
+        successMessage.classList.add("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        projectSelect.value = "";
+        projectInfo.style.display = "none";
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+          cb.closest(".participant-card").classList.remove("selected");
+        });
+        selectedMembers = [];
+        teamLeader = "";
+        selectedCount.textContent = "0";
+        teamLeaderSection.classList.remove("show");
+        createTeamBtn.disabled = true;
+      });
+    </script>
+  </body>
+</html>

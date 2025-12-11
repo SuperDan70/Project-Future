@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Send Team Notifications – Project Future</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f9f9f9;
+        color: #333;
+        line-height: 1.6;
+      }
+      header {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 2rem;
+        font-weight: bold;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 15px 0;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      nav a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s, border-bottom 0.3s;
+        padding-bottom: 2px;
+      }
+
+      nav a:hover {
+        color: #c1121f;
+        border-bottom: 2px solid #c1121f;
+      }
+
+      footer {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .page-title {
+        margin-top: 20px;
+        color: crimson;
+        border-bottom: 2px solid crimson;
+        padding-bottom: 10px;
+      }
+
+      .alert {
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 4px;
+      }
+
+      .alert-success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        display: none;
+      }
+
+      .alert-success.show {
+        display: block;
+      }
+
+      .alert-info {
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+        color: #0c5460;
+      }
+
+      .teams-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background-color: white;
+      }
+
+      .teams-table th {
+        background-color: crimson;
+        color: white;
+        padding: 12px;
+        text-align: left;
+        border: 1px solid #ddd;
+      }
+
+      .teams-table td {
+        padding: 12px;
+        border: 1px solid #ddd;
+      }
+
+      .teams-table tr:hover {
+        background-color: #f9f9f9;
+      }
+
+      .teams-table tr.selected {
+        background-color: #fff0f0;
+      }
+
+      .status-badge {
+        padding: 5px 10px;
+        border-radius: 3px;
+        font-size: 0.85rem;
+        font-weight: bold;
+      }
+
+      .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      .status-sent {
+        background-color: #d4edda;
+        color: #155724;
+      }
+
+      .team-members-list {
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .team-leader {
+        font-weight: bold;
+        color: crimson;
+      }
+
+      .message-preview {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border: 1px solid #ddd;
+        margin: 20px 0;
+      }
+
+      .message-preview h4 {
+        color: crimson;
+        margin-top: 0;
+      }
+
+      .message-box {
+        background-color: white;
+        padding: 15px;
+        border: 1px solid #ccc;
+        margin: 10px 0;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      .message-box strong {
+        color: #333;
+      }
+
+      textarea {
+        width: 100%;
+        padding: 10px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      .btn-primary {
+        background-color: crimson;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        display: inline-block;
+        border-radius: 5px;
+      }
+
+      .btn-primary:hover {
+        background-color: white;
+        color: crimson;
+        border: 2px solid crimson;
+        font-weight: bold;
+      }
+
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-secondary {
+        background-color: #ddd;
+        border: 1px solid #bbb;
+        padding: 10px 18px;
+        cursor: pointer;
+        font-size: 1rem;
+        border-radius: 5px;
+      }
+
+      .selection-summary {
+        background-color: #e8f4f8;
+        padding: 15px;
+        border: 1px solid #bee5eb;
+        margin: 20px 0;
+      }
+
+      .selection-count {
+        font-weight: bold;
+        color: crimson;
+        font-size: 1.1rem;
+      }
+
+      .notification-details {
+        margin-top: 15px;
+        padding: 15px;
+        background-color: white;
+        border-left: 4px solid #28a745;
+      }
+
+      .notification-details ul {
+        margin: 10px 0;
+      }
+
+      .notification-details li {
+        margin: 5px 0;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>Project Future</header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="management.html">Management Committee</a>
+      <a href="technical.html">Technical Committee</a>
+      <a href="clients.html">Clients</a>
+    </nav>
+
+    <div class="container">
+      <h2 class="page-title">Send Team Formation Notifications</h2>
+
+      <div id="successMessage" class="alert alert-success">
+        <h3 style="margin-top: 0">✓ Notifications Sent Successfully!</h3>
+        <div class="notification-details" id="notificationDetails"></div>
+      </div>
+
+      <div class="alert alert-info">
+        <strong>Management Committee:</strong> Select teams to notify about
+        their formation. Messages will be sent to all team members and clients
+        with project details and suggested next steps.
+      </div>
+
+      <div class="selection-summary">
+        <span class="selection-count"
+          >Selected: <span id="selectedTeamsCount">0</span> team(s)</span
+        >
+        <span style="margin-left: 20px; color: #666"
+          >Recipients: <span id="recipientCount">0</span> people</span
+        >
+      </div>
+
+      <table class="teams-table">
+        <thead>
+          <tr>
+            <th style="width: 50px">
+              <input type="checkbox" id="selectAll" />
+            </th>
+            <th>Project ID</th>
+            <th>Project Title</th>
+            <th>Client</th>
+            <th>Team Members</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="teamsTableBody">
+          <tr data-team-id="T001" data-member-count="5">
+            <td>
+              <input type="checkbox" class="team-checkbox" value="T001" />
+            </td>
+            <td>PF-2024-001</td>
+            <td>Online Donation Platform</td>
+            <td>ABC Nonprofit Organization</td>
+            <td>
+              <div class="team-members-list">
+                <span class="team-leader">Sarah Johnson (Leader)</span>, Michael
+                Chen, Emily Rodriguez, David Thompson, Jessica Lee
+              </div>
+            </td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+          </tr>
+          <tr data-team-id="T002" data-member-count="4">
+            <td>
+              <input type="checkbox" class="team-checkbox" value="T002" />
+            </td>
+            <td>PF-2024-002</td>
+            <td>Inventory Management System</td>
+            <td>Local Retailer Inc.</td>
+            <td>
+              <div class="team-members-list">
+                <span class="team-leader">Amanda Wilson (Leader)</span>, James
+                Brown, Daniel Kim, Rachel Green
+              </div>
+            </td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+          </tr>
+          <tr data-team-id="T003" data-member-count="5">
+            <td>
+              <input type="checkbox" class="team-checkbox" value="T003" />
+            </td>
+            <td>PF-2024-003</td>
+            <td>Student Portal Redesign</td>
+            <td>Community College</td>
+            <td>
+              <div class="team-members-list">
+                <span class="team-leader">Christopher Davis (Leader)</span>,
+                Laura Martinez, Kevin Zhang, Sophia Anderson, Ryan O'Brien
+              </div>
+            </td>
+            <td><span class="status-badge status-sent">Sent</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="message-preview">
+        <h4>📧 Message Preview - Team Members</h4>
+        <div class="message-box">
+          <strong>Subject:</strong> Welcome to Your Project Future Team!<br /><br />
+          <strong>Dear [Team Member Name],</strong><br /><br />
+          Congratulations! You have been assigned to a Project Future team. Here
+          are your team details:<br /><br />
+          <strong>Project:</strong> [Project Title]<br />
+          <strong>Client:</strong> [Client Name]<br />
+          <strong>Team Leader:</strong> [Team Leader Name] ([Team Leader
+          Email])<br />
+          <strong>Team Members:</strong> [All Team Members]<br /><br />
+          <strong>📋 Suggested Next Steps:</strong><br />
+          1. Schedule an initial team meeting to discuss the project<br />
+          2. Review the project requirements and timeline<br />
+          3. Reach out to your client to arrange a kickoff meeting<br />
+          4. Establish a communication plan and set regular meeting times<br /><br />
+          <strong>Client Contact Information:</strong><br />
+          [Client Name]<br />
+          [Client Email]<br />
+          [Client Phone]<br /><br />
+          We're excited to see the great work your team will accomplish!<br /><br />
+          Best regards,<br />
+          Project Future Management Committee
+        </div>
+
+        <label for="teamMessage"
+          >Customize Team Member Message (Optional):</label
+        >
+        <textarea
+          id="teamMessage"
+          rows="4"
+          placeholder="Add any additional notes for team members..."
+        ></textarea>
+      </div>
+
+      <div class="message-preview">
+        <h4>📧 Message Preview - Client</h4>
+        <div class="message-box">
+          <strong>Subject:</strong> Your Project Future Team Has Been Formed!<br /><br />
+          <strong>Dear [Client Name],</strong><br /><br />
+          Great news! We have formed a dedicated team for your project. Your
+          team is eager to begin working with you.<br /><br />
+          <strong>Project:</strong> [Project Title]<br />
+          <strong>Team Leader:</strong> [Team Leader Name] ([Team Leader
+          Email])<br /><br />
+          <strong>Your Complete Team Roster:</strong><br />
+          • [Team Leader Name] - Team Leader ([Email])<br />
+          • [Team Member 1 Name] ([Email])<br />
+          • [Team Member 2 Name] ([Email])<br />
+          • [Team Member 3 Name] ([Email])<br />
+          • [Team Member 4 Name] ([Email])<br /><br />
+          <strong>🚀 What to Expect Next:</strong><br />
+          1. Your team will reach out to schedule a kickoff meeting<br />
+          2. Please be prepared to discuss your project requirements in
+          detail<br />
+          3. Share any existing documentation, wireframes, or materials<br />
+          4. Discuss your timeline and key milestones<br /><br />
+          Your Team Leader, [Team Leader Name], will be your primary point of
+          contact. Feel free to reach out if you have any questions before your
+          kickoff meeting.<br /><br />
+          Thank you for partnering with Project Future!<br /><br />
+          Best regards,<br />
+          Project Future Management Committee
+        </div>
+
+        <label for="clientMessage">Customize Client Message (Optional):</label>
+        <textarea
+          id="clientMessage"
+          rows="4"
+          placeholder="Add any additional notes for clients..."
+        ></textarea>
+      </div>
+
+      <div style="margin-top: 30px">
+        <button
+          type="button"
+          class="btn-primary"
+          id="sendNotificationsBtn"
+          disabled
+        >
+          Send Notifications
+        </button>
+        <button
+          type="button"
+          class="btn-secondary"
+          onclick="window.location.href='management.html'"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      Kelley School of Business | 1275 E 10th St, Bloomington, IN 47405
+    </footer>
+
+    <script>
+      const selectAllCheckbox = document.getElementById("selectAll");
+      const teamCheckboxes = document.querySelectorAll(".team-checkbox");
+      const selectedTeamsCount = document.getElementById("selectedTeamsCount");
+      const recipientCount = document.getElementById("recipientCount");
+      const sendNotificationsBtn = document.getElementById(
+        "sendNotificationsBtn"
+      );
+      const successMessage = document.getElementById("successMessage");
+      const notificationDetails = document.getElementById(
+        "notificationDetails"
+      );
+
+      let selectedTeams = [];
+
+      selectAllCheckbox.addEventListener("change", function () {
+        const sentRows = document.querySelectorAll("tr:has(.status-sent)");
+        teamCheckboxes.forEach((checkbox) => {
+          const row = checkbox.closest("tr");
+          const hasSentStatus = row.querySelector(".status-sent");
+
+          if (!hasSentStatus) {
+            checkbox.checked = this.checked;
+            if (this.checked) {
+              row.classList.add("selected");
+            } else {
+              row.classList.remove("selected");
+            }
+          }
+        });
+        updateSelection();
+      });
+
+      teamCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener("change", function () {
+          const row = this.closest("tr");
+          if (this.checked) {
+            row.classList.add("selected");
+          } else {
+            row.classList.remove("selected");
+          }
+          updateSelection();
+        });
+      });
+
+      function updateSelection() {
+        selectedTeams = [];
+        let totalRecipients = 0;
+
+        teamCheckboxes.forEach((checkbox) => {
+          if (checkbox.checked) {
+            const row = checkbox.closest("tr");
+            const teamId = row.dataset.teamId;
+            const memberCount = parseInt(row.dataset.memberCount);
+            selectedTeams.push(teamId);
+            totalRecipients += memberCount + 1;
+          }
+        });
+
+        selectedTeamsCount.textContent = selectedTeams.length;
+        recipientCount.textContent = totalRecipients;
+        sendNotificationsBtn.disabled = selectedTeams.length === 0;
+      }
+
+      sendNotificationsBtn.addEventListener("click", function () {
+        const teamMessage = document.getElementById("teamMessage").value;
+        const clientMessage = document.getElementById("clientMessage").value;
+
+        let totalMembers = 0;
+        let teamList = [];
+
+        teamCheckboxes.forEach((checkbox) => {
+          if (checkbox.checked) {
+            const row = checkbox.closest("tr");
+            const projectId = row.cells[1].textContent;
+            const projectTitle = row.cells[2].textContent;
+            const memberCount = parseInt(row.dataset.memberCount);
+            totalMembers += memberCount;
+
+            teamList.push(
+              `<li><strong>${projectId}</strong> - ${projectTitle} (${memberCount} team members + 1 client)</li>`
+            );
+
+            const statusBadge = row.querySelector(".status-badge");
+            statusBadge.className = "status-badge status-sent";
+            statusBadge.textContent = "Sent";
+            checkbox.checked = false;
+            row.classList.remove("selected");
+          }
+        });
+
+        const totalClients = selectedTeams.length;
+        const totalRecipients = totalMembers + totalClients;
+
+        notificationDetails.innerHTML = `
+          <p><strong>✓ Notifications successfully sent to:</strong></p>
+          <ul>
+            <li>${totalMembers} team members across ${
+          selectedTeams.length
+        } team(s)</li>
+            <li>${totalClients} client(s)</li>
+          </ul>
+          <p><strong>Total recipients:</strong> ${totalRecipients} people</p>
+          <p><strong>Teams notified:</strong></p>
+          <ul>${teamList.join("")}</ul>
+          ${
+            teamMessage
+              ? `<p><strong>Additional note to teams:</strong> ${teamMessage}</p>`
+              : ""
+          }
+          ${
+            clientMessage
+              ? `<p><strong>Additional note to clients:</strong> ${clientMessage}</p>`
+              : ""
+          }
+          <p style="margin-top: 15px; color: #666;"><em>Timestamp: ${new Date().toLocaleString()}</em></p>
+        `;
+
+        successMessage.classList.add("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        document.getElementById("teamMessage").value = "";
+        document.getElementById("clientMessage").value = "";
+        selectedTeams = [];
+        updateSelection();
+        selectAllCheckbox.checked = false;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>HTML + CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <header>Project Future</header>
+  <style>
+    .btn-primary {
+      background-color: crimson;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      display: inline-block;
+      border-radius: 5px;
+    }
+
+    .btn-primary:hover {
+      background-color: white;
+      color: crimson;
+      border: 2px solid crimson;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+  </style>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="students.html">Students</a>
+    <a href="management.html">Management Committee</a>
+    <a href="technical.html">Technical Committee</a>
+    <a href="clients.html">Clients</a>
+  </nav>
+
+  <div class="container">
+    <h2 style="margin-top: 40px" class="page-title">
+      Submit Final Document & Request Evaluation
+    </h2>
+    <p>
+      After reviewing TC feedback and making revisions, submit your final
+      version.
+    </p>
+    <form action="/action_page.php" style="margin-top: 20px">
+      <label
+        for="finalDocType"
+        style="display: block; margin-bottom: 10px; font-weight: bold"
+      >
+        Document Type:
+      </label>
+      <select
+        id="finalDocType"
+        name="docType"
+        style="padding: 8px; margin-bottom: 15px; width: 300px"
+      >
+        <option value="">-- Select Document Type --</option>
+        <option value="charter">Project Charter (Final)</option>
+        <option value="report">Final Report (Final)</option>
+        <option value="presentation">Final Presentation (Final)</option>
+      </select>
+
+      <label
+        for="myFinalFile"
+        style="display: block; margin-bottom: 10px; font-weight: bold"
+      >
+        Upload Final Document:
+      </label>
+      <input
+        type="file"
+        id="myFinalFile"
+        name="filename"
+        style="margin-bottom: 15px"
+      />
+      <br />
+      <button type="submit" class="btn-primary">Submit Application</button>
+    </form>
+    <!-- Add this inside the container, after the form -->
+    <div
+      class="confirmation-message"
+      id="finalConfirmation"
+      style="
+        display: none;
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 6px;
+      "
+    >
+      <h3>✓ Final Document Submitted Successfully!</h3>
+      <p>Your final document has been submitted, thank you!</p>
+    </div>
+  </div>
+  <footer>
+    Kelley School of Business | 1275 E 10th St, Bloomington, IN 47405
+  </footer>
+
+  <script>
+    const finalForm = document.querySelector("form");
+    const finalConfirmation = document.getElementById("finalConfirmation");
+
+    finalForm.addEventListener("submit", function (e) {
+      e.preventDefault(); // prevent page reload
+      finalForm.style.display = "none"; // hide the form
+      finalConfirmation.style.display = "block"; // show confirmation
+      window.scrollTo({ top: 0, behavior: "smooth" }); // scroll to top
+    });
+  </script>
+</html>

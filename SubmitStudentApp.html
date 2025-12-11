@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Application – Project Future</title>
+
+    <style>
+      header {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+        font-size: 2rem;
+        font-weight: bold;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      nav {
+        background-color: #fff;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 15px 0;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      nav a {
+        color: #333;
+        text-decoration: none;
+        transition: color 0.3s, border-bottom 0.3s;
+        padding-bottom: 2px;
+      }
+
+      nav a:hover {
+        color: #c1121f;
+        border-bottom: 2px solid #c1121f;
+      }
+
+      footer {
+        background-color: #c1121f;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+        font-size: 0.9rem;
+      }
+      .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .page-title {
+        margin-top: 20px;
+        color: crimson;
+        border-bottom: 2px solid crimson;
+        padding-bottom: 10px;
+      }
+
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 15px;
+      }
+
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      input[type="file"],
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 6px;
+        font-size: 1rem;
+      }
+
+      .btn-primary {
+        background-color: crimson;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        display: inline-block;
+        border-radius: 5px;
+      }
+
+      .btn-primary:hover {
+        background-color: white;
+        color: crimson;
+        border: 2px solid crimson;
+        font-weight: bold;
+      }
+
+      /* Success message */
+      .success-msg {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+        padding: 15px;
+        margin: 20px 0;
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>Project Future</header>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="students.html">Students</a>
+      <a href="management.html">Management Committee</a>
+      <a href="technical.html">Technical Committee</a>
+      <a href="clients.html">Clients</a>
+    </nav>
+
+    <div class="container">
+      <h2 class="page-title">Project Future Student Application</h2>
+
+      <!-- SUCCESS MESSAGE -->
+      <div id="successMsg" class="success-msg">
+        Application submitted successfully! Our team will review your
+        application and contact you soon.
+      </div>
+
+      <form id="studentAppForm">
+        <label>First Name</label>
+        <input type="text" id="firstName" required />
+
+        <label>Last Name</label>
+        <input type="text" id="lastName" required />
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required />
+
+        <label>Email</label>
+        <input type="email" id="email" required />
+
+        <label>Select Current Level</label>
+        <input type="radio" name="level" value="Undergraduate" required />
+        Undergraduate
+        <input type="radio" name="level" value="Graduate" required /> Graduate
+
+        <label>Select Class Standing</label>
+        <select id="standing" required>
+          <option value="" disabled selected>Select...</option>
+          <option>Freshman</option>
+          <option>Sophomore</option>
+          <option>Junior</option>
+          <option>Senior</option>
+        </select>
+
+        <label>Please Select Major</label>
+        <input type="checkbox" /> Accounting<br />
+        <input type="checkbox" /> Finance<br />
+        <input type="checkbox" /> Information Systems<br />
+        <input type="checkbox" /> Marketing<br />
+        <input type="checkbox" /> Other<br />
+
+        <label>Please Specify</label>
+        <input type="text" />
+
+        <label>Upload Your Resume</label>
+        <input type="file" required />
+
+        <br /><br />
+        <button type="submit" class="btn-primary">Submit Application</button>
+      </form>
+    </div>
+
+    <footer>
+      Kelley School of Business | 1275 E 10th St, Bloomington, IN 47405
+    </footer>
+
+    <script>
+      document
+        .getElementById("studentAppForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Show success message
+          document.getElementById("successMsg").style.display = "block";
+
+          // Reset form
+          document.getElementById("studentAppForm").reset();
+
+          // Scroll to top to show message
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+  </body>
+</html>
